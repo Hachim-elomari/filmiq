@@ -1,0 +1,821 @@
+/* Import police */
+body {
+  margin: 0;
+  font-family: "Poppins", sans-serif;
+  background-color: #121212;
+  color: #f5f5f5;
+
+  display: flex;
+  flex-direction: column; /* empile les enfants verticalement */
+  min-height: 100vh;      /* occupe toute la hauteur de l’écran */
+}
+/* Conteneur global */
+.container {
+  display: flex;  /* garde la sidebar et le main côte à côte */
+  flex: 1;        /* occupe tout l’espace restant avant le footer */
+  width: 100%;
+}
+
+
+/* --- BARRE LATÉRALE --- */
+.sidebar {
+  width: 220px;
+  background-color: #1e1e1e;
+  padding: 20px;
+  border-right: 1px solid #2c2c2c;
+  overflow-y: auto;
+}
+
+.sidebar h2 {
+  color: #ffc107;
+  font-size: 1.3rem;
+  margin-bottom: 15px;
+}
+
+.sidebar ul {
+  list-style: none;
+  padding: 0;
+}
+
+.sidebar li {
+  padding: 10px 5px;
+  cursor: pointer;
+  border-radius: 8px;
+  transition: background 0.3s;
+}
+
+.sidebar li:hover {
+  background-color: #292929;
+}
+
+/* --- CONTENU PRINCIPAL --- */
+.main-content {
+  flex: 1;
+  padding: 20px 40px;
+  display: flex;
+  flex-direction: column;
+  overflow-y: auto;
+}
+
+/* Barre de recherche */
+.search-bar {
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  margin-bottom: 30px;
+  gap: 10px;
+}
+
+.search-bar input {
+  width: 350px;
+  padding: 10px 15px;
+  border: none;
+  border-radius: 20px;
+  background-color: #bbbaba;
+  color: #fff;
+  outline: none;
+  font-size: 1rem;
+  transition: all 0.3s;
+}
+
+.search-bar input:focus {
+  background-color:   #bbbaba;
+  box-shadow: 0 0 5px #ffc107;
+}
+
+.search-bar button {
+  background-color: #ffc107;
+  border: none;
+  border-radius: 50%;
+  padding: 10px;
+  cursor: pointer;
+  font-size: 1.2rem;
+  transition: transform 0.2s;
+}
+
+.search-bar button:hover {
+  transform: scale(1.1);
+}
+
+/* --- GRILLE DE FILMS --- */
+.movies-grid {
+  display: flexbox;
+  grid-template-columns: repeat(auto-fill, minmax(180px, 1fr));
+  gap: 25px;
+}
+
+.movies-series {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(180px, 1fr));
+  gap: 25px;
+}
+
+/* Titre "Films" et "Séries" */
+.movies-series h2 {
+  grid-column: 1 / -1; /* Étend le titre sur toute la largeur de la grille */
+  font-size: 1.6rem;
+  color: #ffc107;
+  margin: 30px 0 15px 0;
+  text-transform: uppercase;
+  letter-spacing: 1px;
+  border-bottom: 2px solid #ffc107;
+  padding-bottom: 5px;
+}
+
+
+.movie-card {
+  background-color: #1e1e1e;
+  border-radius: 10px;
+  overflow: hidden;
+  text-align: center;
+  transition: transform 0.3s, box-shadow 0.3s;
+
+}
+.affiche-movie {
+  width: 100%;
+  height: 270px; /* tu peux ajuster la hauteur selon ton design */
+  object-fit: cover; /* permet de recadrer sans déformer */
+  border-bottom: 2px solid #2c2c2c;
+}
+
+
+.movie-card:hover {
+  transform: translateY(-5px);
+  box-shadow: 0 4px 15px rgba(255, 193, 7, 0.3);
+}
+
+.movie-card img {
+  width: 100%;
+  display: block;
+}
+
+.movie-card h3 {
+  margin: 10px 0 5px;
+  font-size: 1rem;
+  color: #fff;
+}
+
+.movie-card p {
+  margin-bottom: 15px;
+  color: #ccc;
+  font-size: 0.9rem;
+}
+
+/* Barre du haut : recherche + bouton connexion */
+.top-bar {
+  display: flex;
+  justify-content: space-between; /* Espace entre recherche et bouton */
+  align-items: center;
+  padding: 20px;
+}
+
+/* Bouton Connexion */
+.login-btn {
+  background-color: #ffc107; /* Jaune doré AlloCiné */
+  color: #000;
+  font-weight: 600;
+  border: none;
+  border-radius: 8px;
+  padding: 10px 20px;
+  cursor: pointer;
+  transition: 0.3s;
+  text-decoration: none;
+}
+
+.login-btn:hover {
+  background-color: #ffca2c;
+  transform: scale(1.05);
+}
+
+/* Auth buttons grouped container */
+.auth-buttons {
+  display: flex;
+  gap: 10px; /* small space between Inscription and Connexion */
+  align-items: center;
+  
+}
+
+/* --- PIED DE PAGE --- */
+.footer {
+  background-color: #1e1e1e;
+  color: #ccc;
+  text-align: center;
+  padding: 20px 10px;
+  border-top: 1px solid #2c2c2c;
+  font-size: 0.9rem;
+}
+
+.footer-links {
+  margin-top: 10px;
+  display: flex;
+  justify-content: center;
+  gap: 20px;
+}
+
+.footer-links a {
+  color: #ffc107;
+  text-decoration: none;
+  transition: color 0.3s;
+}
+
+.footer-links a:hover {
+  color: #ffca2c;
+}
+
+
+/* ===== PAGES AUTH ===== */
+
+.auth-container {
+    width: 350px;
+    background: #1e1e1e;
+    padding: 25px;
+    margin: 80px auto;
+    border-radius: 10px;
+    box-shadow: 0 0 15px rgba(0,0,0,0.3);
+    text-align: center;
+    color: white;
+}
+
+.auth-form {
+    margin-top: 20px;
+}
+
+.input-box {
+    margin-bottom: 15px;
+    text-align: left;
+}
+
+.input-box label {
+    font-size: 14px;
+    display: block;
+    margin-bottom: 5px;
+}
+
+.input-box input {
+    width: 100%;
+    padding: 8px;
+    border-radius: 6px;
+    border: none;
+    outline: none;
+}
+
+.auth-btn {
+    width: 100%;
+    padding: 10px;
+    margin-top: 10px;
+    background: #ffc107;
+    color: white;
+    border: none;
+    border-radius: 6px;
+    cursor: pointer;
+    font-weight: bold;
+}
+
+.auth-btn:hover {
+    background: #ffc107;
+}
+
+.auth-link {
+    margin-top: 15px;
+    font-size: 14px;
+}
+
+.auth-link a {
+    color: #ffc107;
+    text-decoration: none;
+}
+
+
+
+
+
+/* =============================== */
+/* FICHE FILM - PAGE DE DETAIL    */
+/* =============================== */
+
+/* Conteneur principal de la page de détail */
+.movie-detail-page {
+  margin: 20px 20px 40px;           /* Espace autour du contenu principal pour qu’il respire */
+  display: flex;                    /* Utilise flexbox pour organiser les enfants verticalement */
+  flex-direction: column;           /* Empile les sections (header, hero, layout) les unes sous les autres */
+  gap: 24px;                        /* Ajoute un espace constant entre les grandes sections */
+}
+
+/* En-tête de la fiche film (lien de retour) */
+.movie-detail-header {
+  display: flex;                    /* Permet d’aligner le lien à gauche ou d’ajouter d’autres éléments plus tard */
+  align-items: center;              /* Centre verticalement le contenu s’il y a plusieurs éléments */
+  justify-content: flex-start;      /* Aligne le lien de retour sur la gauche */
+}
+
+/* Lien de retour vers la page précédente */
+.back-link {
+  color: #ffc107;                   /* Utilise le jaune déjà présent dans le thème */
+  text-decoration: none;            /* Supprime le soulignement par défaut */
+  font-weight: 600;                 /* Donne un peu plus de poids au texte pour le rendre visible */
+  font-size: 0.95rem;               /* Taille de police légèrement inférieure au texte standard */
+}
+
+.back-link:hover {
+  text-decoration: underline;       /* Ajoute un soulignement au survol pour feedback visuel */
+}
+
+/* Bloc "hero" : affiche + infos + note */
+.movie-hero {
+  display: flex;                    /* Place l’affiche et les infos côte à côte */
+  gap: 24px;                        /* Espace horizontal entre l’affiche et la colonne d’infos */
+  background-color: #1f1f1f;        /* Utilise un fond sombre cohérent avec le reste du site */
+  border-radius: 12px;              /* Coins arrondis pour un rendu plus moderne */
+  padding: 20px;                    /* Espace intérieur autour du contenu */
+  box-shadow: 0 4px 12px rgba(0,0,0,0.4); /* Légère ombre pour détacher le bloc du fond */
+}
+
+/* Conteneur de l’affiche */
+.movie-poster-wrapper {
+  flex-shrink: 0;                   /* Empêche l’affiche de rétrécir quand la place manque */
+}
+
+/* Affiche en grande taille pour la fiche */
+.movie-poster-large {
+  width: 230px;                     /* Largeur fixe pour une affiche lisible */
+  border-radius: 10px;              /* Coins arrondis cohérents avec les cartes de films */
+  object-fit: cover;                /* Recadre l’image pour remplir sans la déformer */
+  display: block;                   /* Évite de laisser un espace blanc sous l’image (inline-block) */
+}
+
+/* Colonne de droite : texte et actions */
+.movie-info {
+  display: flex;                    /* Utilisation flex pour organiser les blocs internes */
+  flex-direction: column;           /* Empile le titre, les meta, la note, les boutons */
+  gap: 14px;                        /* Espace vertical entre chaque sous-bloc */
+  flex: 1;                          /* Prend toute la place restante à côté de l’affiche */
+}
+
+/* Titre du film sur la fiche */
+.movie-title {
+  margin: 0;                        /* Supprime la marge par défaut des titres */
+  font-size: 1.6rem;                /* Taille de police plus grande pour mettre le titre en avant */
+  font-weight: 600;                 /* Titre légèrement gras */
+}
+
+/* Lignes meta (année, durée, genres) */
+.movie-meta {
+  display: flex;                    /* Affiche les infos sur une seule ligne */
+  flex-wrap: wrap;                  /* Permet le retour à la ligne sur petits écrans */
+  gap: 10px;                        /* Espace horizontal/vertical entre les infos */
+  font-size: 0.95rem;               /* Taille légèrement réduite pour une info secondaire */
+  color: #cccccc;                   /* Couleur grisée pour ne pas voler l’attention au titre */
+}
+
+/* Bloc d’infos complémentaires (date de sortie, titre original) */
+.movie-extra {
+  font-size: 0.95rem;               /* Taille de texte cohérente avec les meta */
+  color: #dddddd;                   /* Gris clair lisible sur fond sombre */
+}
+
+/* Ligne pour la date de sortie */
+.movie-release-date {
+  margin: 0 0 4px;                  /* Enlève la marge haute et ajoute un petit espace en bas */
+}
+
+/* Ligne pour le titre original */
+.movie-original-title {
+  margin: 0;                        /* Supprime les marges par défaut */
+}
+
+/* Bloc de résumé des notes du film */
+.rating-summary {
+  display: flex;                    /* Place la note et les détails côte à côte */
+  align-items: center;              /* Centre verticalement les éléments */
+  gap: 14px;                        /* Espace entre la note et les détails */
+  margin-top: 6px;                  /* Petit espace au-dessus pour ne pas coller au texte précédent */
+}
+
+/* Note principale (grosse note) */
+.rating-score {
+  display: flex;                    /* Aligne la valeur et l’échelle sur une ligne */
+  align-items: baseline;            /* Aligne le bas du texte (4.3 et / 5) */
+}
+
+/* Valeur de la note (ex : 4.3) */
+.rating-value {
+  font-size: 2rem;                  /* Grande taille pour que la note ressorte visuellement */
+  font-weight: 600;                 /* Texte en gras pour encore plus de poids visuel */
+  color: #ffc107;                   /* Utilise la couleur principale jaune pour attirer l’œil */
+}
+
+/* Texte "/ 5" après la valeur */
+.rating-scale {
+  font-size: 1rem;                  /* Taille classique pour ne pas prendre trop de place */
+  margin-left: 4px;                 /* Petit espace entre la valeur et le /5 */
+}
+
+/* Détails de la note (étoiles + nombre d’avis) */
+.rating-details {
+  display: flex;                    /* Place les étoiles au-dessus ou à côté du nombre d’avis */
+  flex-direction: column;           /* Empile les étoiles et le texte du nombre d’avis */
+  gap: 4px;                         /* Petit espace entre ces deux lignes */
+  font-size: 0.9rem;                /* Taille légèrement plus petite */
+}
+
+/* Ligne d’étoiles */
+.rating-stars {
+  letter-spacing: 2px;              /* Écarte légèrement les étoiles pour les rendre plus lisibles */
+}
+
+/* Texte “Basé sur X avis” */
+.rating-count {
+  color: #bbbbbb;                   /* Gris moyen pour rester discret mais lisible */
+}
+
+/* Bloc actions (boutons noter / watchlist) */
+.movie-actions {
+  display: flex;                    /* Place les boutons sur la même ligne */
+  flex-wrap: wrap;                  /* Permet de passer sur plusieurs lignes si l’espace manque */
+  gap: 10px;                        /* Espace entre les boutons */
+  margin-top: 10px;                 /* Espace par rapport au bloc de notes */
+}
+
+/* Bouton principal générique (peut être réutilisé sur d’autres pages) */
+.btn-primary {
+  background-color: #ffc107;        /* Couleur principale du thème */
+  color: #000;                      /* Texte noir pour un bon contraste sur le jaune */
+  border: none;                     /* Supprime la bordure par défaut */
+  border-radius: 8px;               /* Coins arrondis cohérents avec le bouton de login */
+  padding: 10px 18px;               /* Rembourrage interne horizontal et vertical */
+  font-weight: 600;                 /* Rend le texte du bouton un peu plus gras */
+  cursor: pointer;                  /* Curseur en forme de main au survol */
+  font-size: 0.95rem;               /* Taille de police standard pour un bouton */
+}
+
+/* Bouton secondaire générique */
+.btn-secondary {
+  background-color: transparent;    /* Fond transparent pour un style secondaire */
+  color: #ffc107;                   /* Texte jaune pour rappeler le thème */
+  border: 1px solid #ffc107;        /* Contour jaune pour bien dessiner le bouton */
+  border-radius: 8px;               /* Coins arrondis comme le bouton principal */
+  padding: 9px 16px;                /* Légèrement plus petit que le bouton principal */
+  font-weight: 500;                 /* Texte un peu moins gras que le bouton principal */
+  cursor: pointer;                  /* Curseur main au survol */
+  font-size: 0.95rem;               /* Taille de texte cohérente */
+}
+
+/* État désactivé pour les boutons (tant que pas de connexion) */
+.disabled {
+  opacity: 0.5;                     /* Rend le bouton visuellement “non cliquable” */
+  cursor: not-allowed;              /* Curseur barré pour indiquer la désactivation */
+}
+
+/* Petit texte d’information concernant la connexion */
+.auth-hint {
+  margin: 4px 0 0;                  /* Réduit la marge au-dessus, aucun espace en dessous */
+  font-size: 0.85rem;               /* Texte un peu plus petit car info secondaire */
+  color: #bbbbbb;                   /* Gris moyen pour ne pas voler l’attention */
+}
+
+/* Layout principal sous le hero : 2 colonnes */
+.movie-layout {
+  display: flex;                    /* Active un layout en colonnes */
+  gap: 24px;                        /* Espace entre la colonne principale et la colonne latérale */
+  align-items: flex-start;          /* Aligne le haut des colonnes */
+}
+
+/* Colonne de gauche (synopsis + avis) */
+.movie-main-column {
+  flex: 2;                          /* Donne plus de place à la colonne principale */
+  display: flex;                    /* Permet d’empiler les sections */
+  flex-direction: column;           /* Empile les sections verticalement */
+  gap: 16px;                        /* Espace entre les sections */
+}
+
+/* Colonne de droite (bande-annonce + infos) */
+.movie-side-column {
+  flex: 1;                          /* Colonne plus étroite que la principale */
+  display: flex;                    /* Permet d’empiler les sections également */
+  flex-direction: column;           /* Empile les sections verticalement */
+  gap: 16px;                        /* Espace entre les sections */
+}
+
+/* Bloc générique pour les sections de la fiche film */
+.movie-section {
+  background-color: #1f1f1f;        /* Fond sombre cohérent avec le hero */
+  border-radius: 12px;              /* Coins arrondis comme le bloc hero */
+  padding: 16px 18px;               /* Espace intérieur pour aérer le contenu */
+  box-shadow: 0 4px 10px rgba(0,0,0,0.35); /* Légère ombre pour détacher du fond */
+}
+
+/* Titres des sections (Synopsis, Avis, Bande-annonce, Informations) */
+.movie-section h2 {
+  margin: 0 0 10px;                 /* Supprime la marge haute et ajoute une marge en bas */
+  font-size: 1.1rem;                /* Taille légèrement plus grande que le texte normal */
+}
+
+/* Texte du synopsis */
+.movie-synopsis {
+  margin: 0;                        /* Supprime la marge par défaut du paragraphe */
+  font-size: 0.95rem;               /* Taille confortable pour un bloc de texte */
+  line-height: 1.6;                 /* Espace entre les lignes pour une bonne lisibilité */
+  color: #dddddd;                   /* Gris clair pour éviter le blanc pur */
+}
+
+/* En-tête de la section Avis (titre + nombre d’avis) */
+.section-header {
+  display: flex;                    /* Aligne le titre et le compteur sur la même ligne */
+  justify-content: space-between;   /* Met le titre à gauche et le compteur à droite */
+  align-items: baseline;            /* Aligne les bases du texte pour un rendu propre */
+}
+
+/* Nombre d’avis (ex : (3 avis)) */
+.review-count {
+  font-size: 0.9rem;                /* Légèrement plus petit que le titre */
+  color: #bbbbbb;                   /* Gris moyen pour ne pas dominer visuellement */
+}
+
+/* Carte pour un avis utilisateur */
+.review-card {
+  background-color: #262626;        /* Légère variation par rapport au fond de section pour le distinguer */
+  border-radius: 10px;              /* Coins arrondis pour rester cohérent avec le design */
+  padding: 12px 14px;               /* Espace intérieur modéré */
+  margin-top: 10px;                 /* Espace entre chaque avis */
+}
+
+/* En-tête de l’avis (pseudo + date) */
+.review-header {
+  display: flex;                    /* Place le pseudo et la date sur la même ligne */
+  justify-content: space-between;   /* Pseudo à gauche, date à droite */
+  align-items: center;              /* Centre verticalement les éléments */
+  margin-bottom: 4px;               /* Espace entre l’en-tête et le reste de l’avis */
+}
+
+/* Pseudo de l’auteur de l’avis */
+.review-author {
+  font-weight: 600;                 /* Met le pseudo en valeur */
+  font-size: 0.95rem;               /* Taille standard */
+}
+
+/* Date de l’avis */
+.review-date {
+  font-size: 0.8rem;                /* Plus petit pour un effet d’info secondaire */
+  color: #aaaaaa;                   /* Gris pour un contraste plus discret */
+}
+
+/* Ligne affichant la note sous forme d’étoiles dans l’avis */
+.review-rating {
+  font-size: 0.9rem;                /* Taille moyenne */
+  color: #ffc107;                   /* Utilise le jaune du thème pour les étoiles */
+  letter-spacing: 2px;              /* Espace légèrement les étoiles */
+  margin-bottom: 6px;               /* Espace entre les étoiles et le texte de l’avis */
+}
+
+/* Texte de l’avis */
+.review-text {
+  margin: 0;                        /* Supprime la marge standard du paragraphe */
+  font-size: 0.9rem;                /* Texte un peu plus petit pour différencier des sections principales */
+  line-height: 1.5;                 /* Améliore la lisibilité du paragraphe */
+}
+
+/* Placeholder pour le futur formulaire d’avis */
+.add-review-placeholder {
+  margin-top: 10px;                 /* Espace au-dessus du message */
+  padding-top: 8px;                 /* Légère marge interne au-dessus du texte */
+  border-top: 1px dashed #444444;   /* Ligne pointillée pour séparer des avis */
+  font-size: 0.85rem;               /* Texte un peu plus petit */
+  color: #aaaaaa;                   /* Gris discret */
+}
+
+/* Section bande-annonce */
+.trailer-section {
+  /* Réutilise les styles de .movie-section, donc pas de propriétés supplémentaires ici pour l’instant */
+}
+
+/* Conteneur de l’iframe de bande-annonce */
+.trailer-wrapper {
+  position: relative;               /* Active le positionnement relatif pour gérer les proportions */
+  padding-top: 56.25%;              /* Ratio 16:9 (hauteur = 56.25% de la largeur) pour la vidéo */
+  border-radius: 10px;              /* Coins arrondis pour la zone vidéo */
+  overflow: hidden;                 /* Cache le débordement de l’iframe dans les coins arrondis */
+}
+
+/* Iframe de bande-annonce en plein cadre */
+.trailer-wrapper iframe {
+  position: absolute;               /* Positionne l’iframe par rapport au conteneur parent */
+  top: 0;                           /* Colle l’iframe en haut du conteneur */
+  left: 0;                          /* Colle l’iframe à gauche du conteneur */
+  width: 100%;                      /* Prend toute la largeur disponible */
+  height: 100%;                     /* Prend toute la hauteur disponible */
+  border: none;                     /* Supprime la bordure par défaut de l’iframe */
+}
+
+/* Liste des infos complémentaires (réalisateur, acteurs, etc.) */
+.facts-list {
+  list-style: none;                 /* Supprime les puces de liste */
+  margin: 0;                        /* Supprime les marges par défaut */
+  padding: 0;                       /* Supprime le padding par défaut */
+  font-size: 0.9rem;                /* Taille légèrement réduite pour des infos secondaires */
+}
+
+/* Chaque ligne d’information dans la liste */
+.facts-list li {
+  display: flex;                    /* Place le label et la valeur sur la même ligne */
+  justify-content: space-between;   /* Espace entre le label et la valeur */
+  gap: 10px;                        /* Laisse un peu d’espace horizontal entre les deux spans */
+  padding: 4px 0;                   /* Espace vertical entre chaque ligne */
+  border-bottom: 1px solid #2d2d2d; /* Légère ligne de séparation entre les entrées */
+}
+
+/* Supprime la bordure basse pour le dernier élément */
+.facts-list li:last-child {
+  border-bottom: none;              /* Aucune ligne de séparation sur le dernier élément */
+}
+
+/* Label (ex : Réalisateur :) */
+.facts-list li span:first-child {
+  font-weight: 600;                 /* Met le label en gras pour le distinguer de la valeur */
+  color: #f5f5f5;                   /* Garde le label bien lisible */
+}
+
+/* Valeur (ex : Nom du réalisateur) */
+.facts-list li span:last-child {
+  text-align: right;                /* Aligne le texte de la valeur à droite */
+  color: #dddddd;                   /* Gris clair pour être lisible mais légèrement moins fort que le label */
+}
+
+/* =============================== */
+/* RESPONSIVE - PETITS ECRANS     */
+/* =========================*/
+
+
+
+
+
+/**
+*
+ Styles spécifiques admin (tu peux aussi les déplacer dans ton CSS global) 
+*
+**/
+
+        .admin-container {
+            padding: 20px;
+        }
+
+        .admin-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: 25px;
+        }
+
+        .admin-header h1 {
+            font-size: 1.8rem;
+        }
+
+        .admin-sections {
+            display: grid;
+            grid-template-columns: 2fr 3fr;
+            gap: 20px;
+        }
+
+        .admin-card {
+            background: #1f1f1f;
+            border-radius: 10px;
+            padding: 15px 20px;
+            box-shadow: 0 2px 8px rgba(0,0,0,0.35);
+        }
+
+        .admin-card h2 {
+            margin-top: 0;
+            margin-bottom: 15px;
+            font-size: 1.4rem;
+        }
+
+        .users-table {
+            width: 100%;
+            border-collapse: collapse;
+            font-size: 0.9rem;
+        }
+
+        .users-table th,
+        .users-table td {
+            padding: 8px 10px;
+            text-align: left;
+        }
+
+        .users-table th {
+            border-bottom: 1px solid #444;
+        }
+
+        .user-row {
+            border-radius: 6px;
+        }
+
+        .user-row.user-active {
+            background: #133a26;
+            /* vert foncé discret */
+        }
+
+        .user-row.user-inactive {
+            background: #3a1b1b;
+            /* rouge/bordeaux discret */
+        }
+
+        .user-row td {
+            border-top: 1px solid rgba(255,255,255,0.04);
+        }
+
+        .badge {
+            display: inline-block;
+            padding: 2px 8px;
+            border-radius: 999px;
+            font-size: 0.75rem;
+        }
+
+        .badge-role-admin {
+            background: #ffc107;
+            color: #000;
+        }
+
+        .badge-role-member {
+            background: #6c757d;
+            color: #fff;
+        }
+
+        .badge-status-active {
+            background: #28a745;
+            color: #fff;
+        }
+
+        .badge-status-inactive {
+            background: #dc3545;
+            color: #fff;
+        }
+
+        .admin-actions-form {
+            display: inline-block;
+            margin-right: 5px;
+        }
+
+        .btn-admin {
+            padding: 4px 8px;
+            border-radius: 5px;
+            font-size: 0.75rem;
+            border: none;
+            cursor: pointer;
+        }
+
+        .btn-toggle-status {
+            background: #17a2b8;
+            color: #fff;
+        }
+
+        .btn-toggle-role {
+            background: #6f42c1;
+            color: #fff;
+        }
+
+        .btn-delete {
+            background: #dc3545;
+            color: #fff;
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+        }
+
+        .btn-delete span.icon-trash {
+            font-size: 1rem;
+        }
+
+        .avis-list {
+            max-height: 400px;
+            overflow-y: auto;
+        }
+
+        .avis-item {
+            border-bottom: 1px solid rgba(255,255,255,0.08);
+            padding: 10px 0;
+        }
+
+        .avis-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: baseline;
+            margin-bottom: 4px;
+        }
+
+        .avis-meta {
+            font-size: 0.8rem;
+            opacity: 0.8;
+        }
+
+        .flash-messages {
+            margin-bottom: 15px;
+        }
+
+        .flash-success {
+            color: #28a745;
+        }
+
+        .flash-error {
+            color: #dc3545;
+        }
+
+
