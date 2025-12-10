@@ -11,12 +11,17 @@
 <div class="auth-container">
     <h2 style="color: #ffca2c;">Connexion</h2>
 
-    <form action="{{ route('login.post') }}" method="POST" class="auth-form">
-        @csrf
+    @if($errors->any())
+        <div style="color:#ff6b6b; margin-bottom:10px; text-align:center;">
+            {{ $errors->first('email') }}
+        </div>
+    @endif
 
+    <form action="{{ route('login.post') }}" method="POST" class="auth-form">
+        @csrf 
         <div class="input-box">
             <label>Email</label>
-            <input type="email" name="email" placeholder="Votre email" required>
+            <input type="email" name="email" placeholder="Votre email" value="{{ old('email') }}" required>
         </div>
 
         <div class="input-box">
@@ -27,10 +32,11 @@
         <button type="submit" class="auth-btn">Se connecter</button>
 
         <p class="auth-link">
-            Pas encore de compte ? <a href="/register">Inscrivez-vous</a>
+            Pas encore de compte ? <a href="{{ route('register') }}">Inscrivez-vous</a>
         </p>
     </form>
 </div>
+
 
 </body>
 </html>

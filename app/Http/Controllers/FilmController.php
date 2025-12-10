@@ -70,4 +70,48 @@ class FilmController extends Controller
             ->route('films.show', $film->film_id)
             ->with('success', 'Votre avis a été enregistré.');
     }
+
+    public function updateAvis($id, Request $request)
+    {
+        // On récupère l'avis
+        $avis = Avis::findOrFail($id);
+
+        // Vérifier que l'utilisateur connecté est bien l'auteur
+        if ($avis->user_id !== Auth::id()) {
+            abort(403, 'Vous ne pouvez modifier que vos propres avis.');
+        }
+
+        $data = $request->validate([
+            'note' => 'required|integer|min:1|max:5',
+            'commentaire' => 'nullable|string|max:2000',
+        ]);
+
+        $avis->avis_note = $data['note'];
+        $avis->avis_commentaire = $data['commentaire'];
+        $avis->avis_date_creation = now(); // tu peux aussi garder l’ancienne date si tu préfères
+        $avis->save();
+
+        return redirect()
+            ->route('films.show', $avis->film_id)
+            ->with('success', 'Votre avis a été modifié.');
+    }
+
+    public function deleteAvis($id)
+    {
+        $avis = Avis::findOrFail($id);
+
+        // Vérifier que l'utilisateur connecté est bien l'auteur
+        if ($avis->user_id !== Auth::id()) {
+            abort(403, 'Vous ne pouvez supprimer que vos propres avis.');
+        }
+
+        // Logique douce : on marque comme supprimé
+        $avis->avis_est_supprime = 1;
+        $avis->save();
+
+        return redirect()
+            ->route('films.show', $avis->film_id)
+            ->with('success', 'Votre avis a été supprimé.');
+    }
+
 }

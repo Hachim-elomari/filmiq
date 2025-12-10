@@ -22,10 +22,18 @@ Route::get('/', [HomeController::class, 'index'])->name('home');
 
 Route::get('/films/{id}', [FilmController::class, 'show'])->name('films.show');
 
+
 Route::post('/films/{id}/avis', [FilmController::class, 'addAvis'])
     ->middleware('auth')
     ->name('films.avis.store');
 
+Route::post('/avis/{id}/update', [FilmController::class, 'updateAvis'])
+    ->middleware('auth')
+    ->name('films.avis.update');
+
+Route::post('/avis/{id}/delete', [FilmController::class, 'deleteAvis'])
+    ->middleware('auth')
+    ->name('films.avis.delete');
 
 
 Route::middleware(['auth', 'admin'])
@@ -42,3 +50,8 @@ Route::middleware(['auth', 'admin'])
         // Gestion des avis
         Route::post('/avis/{id}/delete', [AdminController::class, 'deleteAvis'])->name('avis.delete');
     });
+
+Route::middleware('auth')->group(function () {
+    Route::get('/mon-compte', [AuthController::class, 'showProfile'])->name('profile.show');
+    Route::post('/mon-compte', [AuthController::class, 'updateProfile'])->name('profile.update');
+});

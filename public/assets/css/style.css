@@ -650,172 +650,253 @@ body {
 
 /**
 *
- Styles spécifiques admin (tu peux aussi les déplacer dans ton CSS global) 
+ Styles spécifiques admin 
 *
 **/
 
-        .admin-container {
-            padding: 20px;
-        }
+/* =======================
+   Styles spécifiques admin
+   ======================= */
 
-        .admin-header {
-            display: flex;
-            justify-content: space-between;
-            align-items: center;
-            margin-bottom: 25px;
-        }
+.admin-container {
+    padding: 20px;
+}
 
-        .admin-header h1 {
-            font-size: 1.8rem;
-        }
+.admin-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: flex-start;
+    margin-bottom: 25px;
+}
 
-        .admin-sections {
-            display: grid;
-            grid-template-columns: 2fr 3fr;
-            gap: 20px;
-        }
+.admin-title {
+    font-size: 1.8rem;
+    color: #ffca2c; /* jaune FilmIQ */
+    margin: 0;
+}
 
-        .admin-card {
-            background: #1f1f1f;
-            border-radius: 10px;
-            padding: 15px 20px;
-            box-shadow: 0 2px 8px rgba(0,0,0,0.35);
-        }
+.admin-subtitle {
+    margin: 4px 0 0;
+    font-size: 0.9rem;
+    color: #bbbbbb;
+}
 
-        .admin-card h2 {
-            margin-top: 0;
-            margin-bottom: 15px;
-            font-size: 1.4rem;
-        }
+.admin-header-right {
+    display: flex;
+    align-items: center;
+    gap: 15px;
+}
 
-        .users-table {
-            width: 100%;
-            border-collapse: collapse;
-            font-size: 0.9rem;
-        }
+.admin-user-chip {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    background: #1b1b1b;
+    padding: 6px 10px;
+    border-radius: 999px;
+    border: 1px solid #333;
+}
 
-        .users-table th,
-        .users-table td {
-            padding: 8px 10px;
-            text-align: left;
-        }
+.admin-avatar {
+    width: 28px;
+    height: 28px;
+    border-radius: 50%;
+    background: #ffca2c;
+    color: #121212;
+    font-weight: 700;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 0.9rem;
+}
 
-        .users-table th {
-            border-bottom: 1px solid #444;
-        }
+.admin-user-text {
+    display: flex;
+    flex-direction: column;
+    line-height: 1.1;
+}
 
-        .user-row {
-            border-radius: 6px;
-        }
+.admin-user-label {
+    font-size: 0.7rem;
+    color: #aaaaaa;
+}
 
-        .user-row.user-active {
-            background: #133a26;
-            /* vert foncé discret */
-        }
+.admin-user-name {
+    font-size: 0.9rem;
+}
 
-        .user-row.user-inactive {
-            background: #3a1b1b;
-            /* rouge/bordeaux discret */
-        }
+.admin-back-link {
+    color: #ffca2c;
+    text-decoration: none;
+    font-size: 0.9rem;
+}
 
-        .user-row td {
-            border-top: 1px solid rgba(255,255,255,0.04);
-        }
+.admin-back-link:hover {
+    text-decoration: underline;
+}
 
-        .badge {
-            display: inline-block;
-            padding: 2px 8px;
-            border-radius: 999px;
-            font-size: 0.75rem;
-        }
+/* Sections admin : en colonne (avis en haut, utilisateurs en dessous) */
+.admin-sections {
+    display: flex;
+    flex-direction: column;
+    gap: 20px;
+}
 
-        .badge-role-admin {
-            background: #ffc107;
-            color: #000;
-        }
+.admin-card {
+    background: #1f1f1f;
+    border-radius: 10px;
+    padding: 15px 20px;
+    box-shadow: 0 2px 8px rgba(0,0,0,0.35);
+    border-top: 2px solid #ffca2c;
+}
 
-        .badge-role-member {
-            background: #6c757d;
-            color: #fff;
-        }
+.admin-card h2 {
+    margin-top: 0;
+    margin-bottom: 15px;
+    font-size: 1.3rem;
+    color: #ffffff;
+}
 
-        .badge-status-active {
-            background: #28a745;
-            color: #fff;
-        }
+/* Tableau utilisateurs */
 
-        .badge-status-inactive {
-            background: #dc3545;
-            color: #fff;
-        }
+.users-table {
+    width: 100%;
+    border-collapse: collapse;
+    font-size: 0.9rem;
+}
 
-        .admin-actions-form {
-            display: inline-block;
-            margin-right: 5px;
-        }
+.users-table th,
+.users-table td {
+    padding: 8px 10px;
+    text-align: left;
+}
 
-        .btn-admin {
-            padding: 4px 8px;
-            border-radius: 5px;
-            font-size: 0.75rem;
-            border: none;
-            cursor: pointer;
-        }
+.users-table th {
+    border-bottom: 1px solid #444;
+    font-weight: 600;
+}
 
-        .btn-toggle-status {
-            background: #17a2b8;
-            color: #fff;
-        }
+.user-row {
+    border-radius: 6px;
+}
 
-        .btn-toggle-role {
-            background: #6f42c1;
-            color: #fff;
-        }
+.user-row.user-active {
+    background: #16251c; /* léger vert sombre */
+}
 
-        .btn-delete {
-            background: #dc3545;
-            color: #fff;
-            display: inline-flex;
-            align-items: center;
-            justify-content: center;
-        }
+.user-row.user-inactive {
+    background: #2a1717; /* léger rouge sombre */
+}
 
-        .btn-delete span.icon-trash {
-            font-size: 1rem;
-        }
+.user-row td {
+    border-top: 1px solid rgba(255,255,255,0.03);
+}
 
-        .avis-list {
-            max-height: 400px;
-            overflow-y: auto;
-        }
+/* Badges */
 
-        .avis-item {
-            border-bottom: 1px solid rgba(255,255,255,0.08);
-            padding: 10px 0;
-        }
+.badge {
+    display: inline-block;
+    padding: 2px 8px;
+    border-radius: 999px;
+    font-size: 0.75rem;
+}
 
-        .avis-header {
-            display: flex;
-            justify-content: space-between;
-            align-items: baseline;
-            margin-bottom: 4px;
-        }
+.badge-role-admin {
+    background: #ffca2c;
+    color: #000;
+}
 
-        .avis-meta {
-            font-size: 0.8rem;
-            opacity: 0.8;
-        }
+.badge-role-member {
+    background: #555;
+    color: #fff;
+}
 
-        .flash-messages {
-            margin-bottom: 15px;
-        }
+.badge-status-active {
+    background: #28a745;
+    color: #fff;
+}
 
-        .flash-success {
-            color: #28a745;
-        }
+.badge-status-inactive {
+    background: #dc3545;
+    color: #fff;
+}
 
-        .flash-error {
-            color: #dc3545;
-        }
+/* Boutons admin */
 
+.admin-actions-form {
+    display: inline-block;
+    margin-right: 5px;
+}
 
+.btn-admin {
+    padding: 4px 8px;
+    border-radius: 5px;
+    font-size: 0.75rem;
+    border: none;
+    cursor: pointer;
+}
+
+.btn-toggle-status {
+    background: #17a2b8;
+    color: #fff;
+}
+
+.btn-toggle-role {
+    background: #6f42c1;
+    color: #fff;
+}
+
+.btn-delete {
+    background: #dc3545;
+    color: #fff;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+}
+
+.btn-delete span.icon-trash {
+    font-size: 1rem;
+}
+
+/* Liste des avis */
+
+.avis-list {
+    max-height: 400px;
+    overflow-y: auto;
+}
+
+.avis-item {
+    border-bottom: 1px solid rgba(255,255,255,0.08);
+    padding: 10px 0;
+}
+
+.avis-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: baseline;
+    margin-bottom: 4px;
+}
+
+.avis-meta {
+    font-size: 0.8rem;
+    opacity: 0.8;
+}
+
+.avis-film {
+    font-size: 0.85rem;
+    opacity: 0.9;
+}
+
+/* Messages flash */
+
+.flash-messages {
+    margin-bottom: 15px;
+}
+
+.flash-success {
+    color: #28a745;
+}
+
+.flash-error {
+    color: #dc3545;
+}

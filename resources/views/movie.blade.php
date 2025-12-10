@@ -123,30 +123,21 @@
             </div>
 
             <!-- Actions principales : 
-                 - "Noter ce film" fait défiler vers le formulaire "Laisser un avis"
-                 - "Ajouter à ma watchlist" sera branché plus tard -->
+                 - "Noter ce film" fait défiler vers le formulaire "Laisser un avis" -->
             <div class="movie-actions">
               @auth
                 <button class="btn-primary" type="button"
                   onclick="document.getElementById('review-form').scrollIntoView({behavior:'smooth'});">
                   Noter ce film
                 </button>
-                <button class="btn-secondary disabled" title="Fonctionnalité watchlist à venir">
-                  Ajouter à ma watchlist
-                </button>
               @else
                 <button class="btn-primary" type="button" onclick="window.location='{{ route('login') }}'">
                   Se connecter pour noter
                 </button>
-                <button class="btn-secondary" type="button" onclick="window.location='{{ route('login') }}'">
-                  Se connecter pour la watchlist
-                </button>
               @endauth
             </div>
 
-            <p class="auth-hint">
-              Connectez-vous pour noter ce film et l’ajouter à votre watchlist.
-            </p>
+            
           </div>
         </section>
 
@@ -181,6 +172,7 @@
                       {{ \Carbon\Carbon::parse($item->avis_date_creation)->format('d/m/Y') }}
                     </span>
                   </header>
+
                   <div class="review-rating">
                     {{-- affichage simple en étoiles : note sur 5 --}}
                     @for($i = 1; $i <= 5; $i++)
@@ -191,13 +183,60 @@
                       @endif
                     @endfor
                   </div>
+
                   <p class="review-text">
                     {{ $item->avis_commentaire ?? 'Pas de commentaire.' }}
                   </p>
+
+                  {{-- Actions pour l’auteur de l’avis uniquement --}}
+                  @auth
+                    @if($item->user_id == auth()->id())
+                      <div style="margin-top:8px; display:flex; gap:8px; flex-wrap:wrap;">
+                        {{-- Bouton supprimer --}}
+                        <form action="{{ route('films.avis.delete', $item->avis_id) }}" method="POST"
+                          onsubmit="return confirm('Supprimer cet avis ?');">
+                          @csrf
+                          <button type="submit" class="btn-secondary" style="background:#8b1f1f;">
+                            🗑 Supprimer
+                          </button>
+                        </form>
+
+                        {{-- Mini-formulaire de modification inline --}}
+                        <details style="margin-top:4px;">
+                          <summary style="cursor:pointer; color:#ffca2c;">✏ Modifier cet avis</summary>
+                          <form action="{{ route('films.avis.update', $item->avis_id) }}" method="POST" class="auth-form"
+                            style="margin-top:8px;">
+                            @csrf
+                            <div class="input-box">
+                              <label>Note (1 à 5)</label>
+                              <select name="note" required>
+                                @for($i = 1; $i <= 5; $i++)
+                                  <option value="{{ $i }}" {{ $i == $item->avis_note ? 'selected' : '' }}>
+                                    {{ $i }}
+                                  </option>
+                                @endfor
+                              </select>
+                            </div>
+
+                            <div class="input-box">
+                              <label>Commentaire</label>
+                              <textarea name="commentaire" rows="2">{{ $item->avis_commentaire }}</textarea>
+                            </div>
+
+                            <button type="submit" class="btn-primary">
+                              Enregistrer les modifications
+                            </button>
+                          </form>
+                        </details>
+                      </div>
+                    @endif
+                  @endauth
+
                 </article>
               @empty
                 <p>Aucun avis pour le moment. Soyez le premier à commenter !</p>
               @endforelse
+
 
               {{-- Formulaire d’ajout d’avis (pour utilisateurs connectés) --}}
               @auth

@@ -4,8 +4,6 @@
     <meta charset="UTF-8">
     <title>FilmIQ - Administration</title>
     <link rel="stylesheet" href="{{ asset('assets/css/style.css') }}">
-
-  
 </head>
 <body>
 <div class="container">
@@ -13,11 +11,26 @@
         <div class="admin-container">
 
             <div class="admin-header">
-                <h1>Administration FilmIQ</h1>
                 <div>
-                    <span>Connecté en tant que <strong>{{ auth()->user()->user_pseudo }}</strong> ({{ auth()->user()->user_role }})</span>
-                    &nbsp;|&nbsp;
-                    <a href="{{ route('home') }}" style="color:#ffca2c; text-decoration:none;">← Retour au site</a>
+                    <h1 class="admin-title">Administration FilmIQ</h1>
+                    <p class="admin-subtitle">Gestion des utilisateurs et modération des avis</p>
+                </div>
+
+                <div class="admin-header-right">
+                    <div class="admin-user-chip">
+                        <div class="admin-avatar">
+                            {{ strtoupper(mb_substr(auth()->user()->user_pseudo, 0, 1)) }}
+                        </div>
+                        <div class="admin-user-text">
+                            <span class="admin-user-label">Connecté en tant que</span>
+                            <span class="admin-user-name">{{ auth()->user()->user_pseudo }}</span>
+                        </div>
+                        <span class="badge {{ auth()->user()->user_role === 'ADMIN' ? 'badge-role-admin' : 'badge-role-member' }}">
+                            {{ auth()->user()->user_role }}
+                        </span>
+                    </div>
+
+                    <a href="{{ route('home') }}" class="admin-back-link">← Retour au site</a>
                 </div>
             </div>
 
@@ -33,7 +46,42 @@
 
             <div class="admin-sections">
 
-                {{-- Bloc utilisateurs --}}
+                {{-- Bloc derniers avis (EN HAUT) --}}
+                <section class="admin-card">
+                    <h2>Derniers avis</h2>
+
+                    <div class="avis-list">
+                        @forelse($avis as $item)
+                            <div class="avis-item">
+                                <div class="avis-header">
+                                    <div>
+                                        <strong>{{ $item->user_pseudo }}</strong>
+                                        <span class="avis-film">sur <em>{{ $item->film_titre }}</em></span>
+                                    </div>
+                                    <div class="avis-meta">
+                                        Note : {{ $item->avis_note }}/5 ·
+                                        {{ \Carbon\Carbon::parse($item->avis_date_creation)->format('d/m/Y') }}
+                                    </div>
+                                </div>
+                                <p class="review-text">
+                                    {{ $item->avis_commentaire ?? 'Pas de commentaire.' }}
+                                </p>
+                                <form method="POST"
+                                      action="{{ route('admin.avis.delete', $item->avis_id) }}"
+                                      onsubmit="return confirm('Supprimer cet avis ?');">
+                                    @csrf
+                                    <button type="submit" class="btn-admin btn-delete">
+                                        <span class="icon-trash">🗑</span> Supprimer l’avis
+                                    </button>
+                                </form>
+                            </div>
+                        @empty
+                            <p>Aucun avis récent.</p>
+                        @endforelse
+                    </div>
+                </section>
+
+                {{-- Bloc utilisateurs (EN DESSOUS) --}}
                 <section class="admin-card">
                     <h2>Utilisateurs</h2>
                     <table class="users-table">
@@ -105,41 +153,6 @@
                         @endforeach
                         </tbody>
                     </table>
-                </section>
-
-                {{-- Bloc derniers avis --}}
-                <section class="admin-card">
-                    <h2>Derniers avis</h2>
-
-                    <div class="avis-list">
-                        @forelse($avis as $item)
-                            <div class="avis-item">
-                                <div class="avis-header">
-                                    <div>
-                                        <strong>{{ $item->user_pseudo }}</strong>
-                                        sur <em>{{ $item->film_titre }}</em>
-                                    </div>
-                                    <div class="avis-meta">
-                                        Note : {{ $item->avis_note }}/5 |
-                                        {{ \Carbon\Carbon::parse($item->avis_date_creation)->format('d/m/Y') }}
-                                    </div>
-                                </div>
-                                <p class="review-text">
-                                    {{ $item->avis_commentaire ?? 'Pas de commentaire.' }}
-                                </p>
-                                <form method="POST"
-                                      action="{{ route('admin.avis.delete', $item->avis_id) }}"
-                                      onsubmit="return confirm('Supprimer cet avis ?');">
-                                    @csrf
-                                    <button type="submit" class="btn-admin btn-delete">
-                                        <span class="icon-trash">🗑</span> Supprimer l’avis
-                                    </button>
-                                </form>
-                            </div>
-                        @empty
-                            <p>Aucun avis récent.</p>
-                        @endforelse
-                    </div>
                 </section>
 
             </div>
