@@ -55,3 +55,4 @@ Route::middleware('auth')->group(function () {
     Route::get('/mon-compte', [AuthController::class, 'showProfile'])->name('profile.show');
     Route::post('/mon-compte', [AuthController::class, 'updateProfile'])->name('profile.update');
 });
+

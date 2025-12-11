@@ -52,33 +52,48 @@
         </form>
 
         <div class="auth-buttons">
+
           @auth
-            <span style="color:white; margin-right:10px;">
-              Bienvenue {{ auth()->user()->user_pseudo }}
-            </span>
+
+            <a href="{{ url('/mon-compte') }}" class="user-badge-container">
+              <div class="user-badge">
+                <span class="user-avatar">
+                  {{ strtoupper(substr(auth()->user()->user_pseudo, 0, 1)) }}
+                </span>
+
+                <div class="user-info">
+                  <span class="user-text">Connecté en tant que</span>
+                  <span class="user-name">{{ auth()->user()->user_pseudo }}</span>
+                </div>
+              </div>
+            </a>
 
             @if(auth()->user()->user_role === 'ADMIN')
-              <a href="{{ route('admin.dashboard') }}"
-                style="margin-right:10px; color:#ffca2c; font-weight:600; text-decoration:none;">
-                Administration
+              <a href="{{ route('admin.dashboard') }}" class="admin-link">
+                Panneau Admin
               </a>
             @endif
 
             <form method="POST" action="{{ route('logout') }}" style="display:inline;">
               @csrf
-              <button type="submit" class="login-btn">Déconnexion</button>
+              <button type="submit" class="login-btn">
+                Déconnexion
+              </button>
             </form>
 
           @else
+
             <button class="login-btn">
               <a href="{{ route('register') }}" style="color:#1e1e1e;">Inscription</a>
             </button>
             <button class="login-btn">
               <a href="{{ route('login') }}" style="color:#1e1e1e;">Connexion</a>
             </button>
+
           @endauth
 
         </div>
+
 
 
       </div>
